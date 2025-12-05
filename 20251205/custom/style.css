@@ -1,0 +1,128 @@
+@charset "utf-8";
+
+/*backgroundはタイトル*/
+.img-container {
+  width: 400px;
+  height: 300px;
+  background-image: url('images/pn.jpg');
+  background-size: cover;
+}
+.img-change {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity .3s ease;
+}
+.img-container:hover .img-change {
+  opacity: 0;
+}
+
+.img-pn {
+  width: 400px;
+  height: 300px;
+  background-image: url('images/pn_logo.jpg');
+  background-size: cover;
+}
+.img-change-pn {
+  width: 400px;
+  height: 300px;
+  object-fit: cover;
+  transition: opacity .3s ease;
+}
+.img-pn:hover .img-change-pn {
+  opacity: 0;
+}
+.img-ocg {
+  width: 400px;
+  height: 300px;
+  background-image: url('images/ocg_logo.jpg');
+  background-size: cover;
+}
+.img-change-ocg {
+  width: 400px;
+  height:300px;
+  object-fit: cover;
+  transition: opacity .3s ease;
+}
+.img-ocg:hover .img-change-ocg {
+  opacity: 0;
+}
+.img-dm {
+  width: 400px;
+  height: 300px;
+  background-image: url('images/dm_logo.jpg');
+  background-size: cover;
+}
+.img-change-dm {
+  width: 400px;
+  height: 300px;
+  object-fit: cover;
+  transition: opacity .3s ease;
+}
+.img-dm:hover .img-change-dm {
+  opacity: 0;
+}
+.img-ua {
+  width: 400px;
+  height: 300px;
+  background-image: url('images/ua_logo.jpg');
+  background-size: cover;
+}
+.img-change-ua {
+  width: 400px;
+  height: 300px;
+  object-fit: cover;
+  transition: opacity .3s ease;
+}
+.img-ua:hover .img-change-ua {
+  opacity: 0;
+}
+/* 画像が流れ続ける */
+.marquee-container {
+  display: flex;
+  position: relative;
+}
+.marquee-inner {
+  display: flex;
+  animation: marquee 20s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    translate: 0;
+  }
+  100% {
+    translate: -100%;
+  }
+}
+
+/* 画像にホバーすると動きを止めて拡大 */
+.marquee-inner-stop {
+  display: flex;
+  animation: marquee 20s linear infinite;
+}
+.marquee-inner-stop img {
+  transition: scale .4s;
+}
+.marquee-inner-stop:has(img:hover) {
+  z-index: 2;
+}
+.marquee-inner-stop img:hover {
+  scale: 1.1;
+}
+/* 停止時のクラス */
+.marquee-paused {
+  animation-play-state: paused;
+}
+
+/* 基本スタイル */
+body {
+  padding: 1rem;
+  overflow-x: hidden;
+}
+img {
+  display: block;
+}
+h2 {
+  margin-top: 3rem;
+}
